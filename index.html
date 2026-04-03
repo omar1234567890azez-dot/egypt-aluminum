@@ -1,0 +1,481 @@
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return '''
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ايجيبت ألومنيوم - مطابخ وشبابيك أسيوط</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #1a1a2e;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 20px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .logo span {
+            color: white;
+            font-size: 20px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: #ffd700;
+            color: #1a1a2e;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #ffd700;
+            color: #1a1a2e;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            background: #ffed4a;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+        }
+        
+        .btn-outline:hover {
+            background: #ffd700;
+            color: #1a1a2e;
+        }
+        
+        .section {
+            max-width: 1300px;
+            margin: 60px auto;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: #2c5364;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ffd700;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .price-table th {
+            background: linear-gradient(135deg, #2c5364, #203a43);
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .price-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+        
+        .price-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .price {
+            color: #e67e22;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #ddd;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #2c5364;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        .gallery-item {
+            background: #f9f9f9;
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            transition: 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .gallery-item h3 {
+            margin: 15px 0 10px;
+            color: #2c5364;
+        }
+        
+        .gallery-item p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, #2c5364, #203a43);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        
+        .contact-info p {
+            font-size: 18px;
+            margin: 15px 0;
+        }
+        
+        .contact-info a {
+            color: #ffd700;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            z-index: 1000;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .footer {
+            background: #0f2027;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+            .price-table th, .price-table td {
+                padding: 8px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                🏭 ايجيبت ألومنيوم <span>| مطابخ - شبابيك - أبواب</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#kitchens">المطابخ</a></li>
+                <li><a href="#windows">الشبابيك</a></li>
+                <li><a href="#offers">العروض</a></li>
+                <li><a href="#gallery">المعرض</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="hero">
+        <h1>🌟 ايجيبت ألومنيوم - أسيوط 🌟</h1>
+        <p>أفخم المطابخ وأجود شبابيك الألمونيوم بأفضل الأسعار</p>
+        <a href="https://wa.me/201008350086" class="btn">📞 اتصل بنا الآن</a>
+        <a href="#kitchens" class="btn btn-outline">👈 شوف الأسعار</a>
+    </div>
+    
+    <div class="section" id="kitchens">
+        <h2 class="section-title">🍽️ أسعار المطابخ</h2>
+        <table class="price-table">
+            <thead>
+                <tr><th>نوع المطبخ</th><th>السعر للمتر المربع</th><th>المواصفات</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>فايبر جالس سنجل</td><td class="price">4,000 ج.م</td><td rowspan="4">✔ معاينة + تصميم 3D + تركيب<br>✔ مقابض PVC + بلت ان + تاتش<br>✔ حامل مجلات + حامل كاسات<br>✔ 10 زجاج دريسنج + رجل ستانلس<br>✔ نقل داخل مدينة أسيوط</td></tr>
+                <tr><td>فايبر جالس دبل</td><td class="price">4,250 ج.م</td></tr>
+                <tr><td>كالدين ج سنجل</td><td class="price">4,950 ج.م</td></tr>
+                <tr><td>كالدين ج دبل</td><td class="price">5,250 ج.م</td></tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="section" id="windows">
+        <h2 class="section-title">🪟 أسعار الشبابيك والأبواب</h2>
+        <table class="price-table">
+            <thead><tr><th>النوع</th><th>السعر للمتر</th></tr></thead>
+            <tbody>
+                <tr><td>شباك أو باب PS صغير</td><td class="price">3,900 ج.م</td></tr>
+                <tr><td>شباك أو باب PS كبير</td><td class="price">4,500 ج.م</td></tr>
+                <tr><td>شباك أو باب تانجو الشريف</td><td class="price">5,500 ج.م</td></tr>
+                <tr><td>شباك أو باب جامبو الشريف</td><td class="price">6,000 ج.م</td></tr>
+                <tr><td>شباك أو باب ألمونيوم يوناني</td><td class="price">7,000 ج.م</td></tr>
+                <tr><td>شباك حمام أو مطبخ قالب</td><td class="price">3,000 ج.م</td></tr>
+            </tbody>
+        </table>
+        <div style="background: #ffeaa7; padding: 15px; border-radius: 10px; margin-top: 20px;">
+            <p>📌 <strong>ملحوظة:</strong> يزيد 700 ج.م على المتر في حالة الزجاج الدبل - يزيد 200 ج.م على المتر في حالة الزجاج العاكس</p>
+        </div>
+    </div>
+    
+    <div class="section" id="offers">
+        <h2 class="section-title">💰 عروض الكاش باك</h2>
+        <div class="services-grid">
+            <div class="service-card"><div class="service-icon">💵</div><h3>خصم 5% إلى 10%</h3><p>عند الدفع كاش من قيمة المبلغ</p></div>
+            <div class="service-card"><div class="service-icon">🎁</div><h3>مخصصات مجانية</h3><p>سوفت كلوز + أرجل ستانلس + مقابض</p></div>
+            <div class="service-card"><div class="service-icon">📐</div><h3>معاينة وتصميم 3D</h3><p>مجاناً مع كل طلب</p></div>
+            <div class="service-card"><div class="service-icon">🔧</div><h3>تركيب مجاني</h3><p>فريق متخصص للتركيب</p></div>
+        </div>
+    </div>
+    
+    <div class="section" id="gallery">
+        <h2 class="section-title">📸 معرض الأعمال</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1556912173-3bb406efc565?w=500" alt="مطبخ فاخر">
+                <h3>مطبخ فاخر - كلاسيك</h3>
+                <p>ألمونيوم مقاوم للصدأ - تصميم عصري</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=500" alt="مطبخ مودرن">
+                <h3>مطبخ مودرن</h3>
+                <p>إكسسوارات ستانلس ستيل - جودة عالية</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500" alt="مطبخ خشب وألمونيوم">
+                <h3>مطبخ ديكور خشب</h3>
+                <p>مزيج بين الخشب والألمونيوم الفاخر</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1588854337115-1c67d9247e4d?w=500" alt="شباك ألمونيوم">
+                <h3>شبابيك ألمونيوم</h3>
+                <p>عازل للصوت والحرارة - ضمان 10 سنوات</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500" alt="باب ألمونيوم">
+                <h3>أبواب ألمونيوم</h3>
+                <p>تصميمات حديثة - مقابض إيطالي</p>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=500" alt="مطبخ لوكس">
+                <h3>مطبخ لوكس</h3>
+                <p>لمسة عصرية فاخرة لمنزلك</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section" id="contact">
+        <div class="contact-info">
+            <h2 class="section-title" style="color: white;">📞 اتصل بنا</h2>
+            <p>📍 <strong>العنوان:</strong> شارع النميس، برج سرايا النميس، بجوار البان السيدة زينب - أسيوط</p>
+            <p>🕒 <strong>مواعيد العمل:</strong> من 12 ظهراً حتى 11 مساءً</p>
+            <p>📱 <strong>للتواصل:</strong> <a href="tel:01008350086">01008350086</a></p>
+            <p>💬 <strong>واتساب:</strong> <a href="https://wa.me/201008350086">01008350086</a></p>
+            <div style="margin-top: 20px;">
+                <a href="https://www.facebook.com/eygptalomnuim" target="_blank" style="color: white; font-size: 24px; margin: 0 10px;">📘 فيسبوك</a>
+                <a href="https://www.instagram.com/egyptaleo" target="_blank" style="color: white; font-size: 24px; margin: 0 10px;">📸 انستجرام</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2025 ايجيبت ألومنيوم - جميع الحقوق محفوظة | أسيوط - مصر</p>
+        <p style="margin-top: 10px; font-size: 14px;">أفخم المطابخ وأجود شبابيك الألمونيوم - ثقة وجودة</p>
+    </div>
+    
+    <a href="https://wa.me/201008350086" class="whatsapp-btn">💬</a>
+</body>
+</html>
+    '''
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000, debug=True)
